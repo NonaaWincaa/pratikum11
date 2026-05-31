@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --blue-50:  #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+
+  --purple-100: #ede9fe;
+  --purple-200: #ddd6fe;
+  --purple-300: #c4b5fd;
+  --purple-400: #a78bfa;
+  --purple-500: #8b5cf6;
+  --purple-600: #7c3aed;
+
+  --white: #ffffff;
+  --gray-100: #f1f5f9;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --gray-800: #1e293b;
+
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(59,130,246,0.10);
+  --shadow-md: 0 8px 32px rgba(59,130,246,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: linear-gradient(135deg, var(--blue-100) 0%, var(--blue-200) 40%, var(--purple-100) 75%, var(--purple-200) 100%);
+  min-height: 100vh;
+  padding: 32px 16px;
+  color: var(--gray-800);
+}
+
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 580px;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  box-shadow: var(--shadow-md);
+  border: 1.5px solid rgba(255,255,255,0.7);
+  overflow: hidden;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--blue-500) 0%, var(--purple-500) 100%);
+  padding: 32px 28px 28px;
+  text-align: center;
+  color: var(--white);
+}
+
+.header-icon {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+}
+
+.app-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.app-subtitle {
+  font-size: 0.9rem;
+  opacity: 0.88;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.progress-bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar-bg {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.30);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--white);
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+.progress-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+.input-section {
+  padding: 22px 24px 14px;
+  background: var(--blue-50);
+  border-bottom: 1px solid var(--blue-100);
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.activity-input {
+  flex: 1;
+  padding: 11px 16px;
+  border: 2px solid var(--blue-200);
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  background: var(--white);
+  color: var(--gray-800);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.activity-input:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.activity-input::placeholder {
+  color: var(--gray-400);
+}
+
+.btn-add {
+  padding: 11px 20px;
+  background: linear-gradient(135deg, var(--blue-500), var(--purple-500));
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.btn-add:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-add:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.list-section {
+  padding: 18px 24px 24px;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.list-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+
+.list-count {
+  background: var(--purple-100);
+  color: var(--purple-600);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+.activity-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--blue-100);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.2s;
+  box-shadow: 0 1px 4px rgba(59,130,246,0.06);
+}
+
+.activity-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--blue-200);
+}
+
+.activity-item.done {
+  background: var(--purple-100);
+  border-color: var(--purple-200);
+  opacity: 0.80;
+}
+
+.activity-item.done .activity-name {
+  text-decoration: line-through;
+  color: var(--gray-400);
+}
+
+.btn-check {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--blue-300);
+  background: var(--white);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.activity-item.done .btn-check {
+  background: linear-gradient(135deg, var(--blue-400), var(--purple-400));
+  border-color: var(--purple-400);
+}
+
+.btn-check:hover {
+  border-color: var(--purple-400);
+}
+
+.activity-name {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--gray-800);
+  line-height: 1.4;
+}
+
+.btn-delete {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--gray-400);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-delete:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.empty-state {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gray-600);
+  margin-bottom: 6px;
+}
+
+.empty-sub {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+}
